@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta de Consultoria - Instituto Panamericano da Visão</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0a0f1e;
+            --card-bg: #0f1628;
+            --surface: #141d35;
+            --accent-blue: #4a9eff;
+            --accent-gold: #c5a059;
+            --accent-teal: #00c8c8;
+            --text-white: #f0f4ff;
+            --text-gray: #8a9bbf;
+            --border-color: #1e2d4d;
+            --border-accent: rgba(74, 158, 255, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image:
+                radial-gradient(ellipse at 20% 10%, rgba(74, 158, 255, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(0, 200, 200, 0.04) 0%, transparent 50%);
+            color: var(--text-white);
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding: 40px 20px;
+            align-items: center;
+        }
+
+        /* ====== HEADER ====== */
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .logo-eyemark {
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .eye-svg {
+            width: 64px;
+            height: 64px;
+            filter: drop-shadow(0 0 16px rgba(74, 158, 255, 0.5));
+        }
+
+        .logo-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 13px;
+            letter-spacing: 6px;
+            font-weight: 600;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .logo-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            letter-spacing: 3px;
+            font-weight: 700;
+            color: var(--text-white);
+            text-transform: uppercase;
+        }
+
+        .logo-title span {
+            color: var(--accent-blue);
+        }
+
+        .header-divider {
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-blue), transparent);
+            margin: 16px auto 0;
+        }
+
+        /* ====== CONTAINER / TABS ====== */
+        .container {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            max-width: 1020px;
+            width: 100%;
+            border-radius: 6px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            background-color: #0c1222;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 20px 16px;
+            background: none;
+            border: none;
+            color: var(--text-gray);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-white);
+            background-color: rgba(74, 158, 255, 0.04);
+        }
+
+        .tab-btn.active {
+            color: var(--accent-blue);
+            border-bottom: 2px solid var(--accent-blue);
+            background-color: var(--card-bg);
+        }
+
+        /* ====== CONTENT ====== */
+        .tab-content {
+            display: none;
+            padding: 48px;
+            line-height: 1.9;
+            font-size: 15px;
+            color: #b0bcd8;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .tab-content h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-bottom: 24px;
+            margin-top: 0;
+            line-height: 1.3;
+        }
+
+        .tab-content h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--accent-blue);
+            margin-bottom: 16px;
+            margin-top: 36px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-left: 3px solid var(--accent-blue);
+            padding-left: 14px;
+        }
+
+        .tab-content h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent-teal);
+            margin-bottom: 8px;
+            margin-top: 28px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .tab-content p {
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        .tab-content ul {
+            margin-bottom: 20px;
+            padding-left: 20px;
+        }
+
+        .tab-content li {
+            margin-bottom: 10px;
+        }
+
+        /* ====== DATA CARDS ====== */
+        .data-card-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 28px 0;
+        }
+
+        @media (max-width: 640px) {
+            .data-card-container { grid-template-columns: 1fr; }
+        }
+
+        .data-card {
+            background: linear-gradient(135deg, #0f1a30 0%, #101a2e 100%);
+            border: 1px solid var(--border-color);
+            border-top: 2px solid var(--accent-blue);
+            padding: 22px;
+            text-align: center;
+            border-radius: 4px;
+            transition: border-top-color 0.3s;
+        }
+
+        .data-card:hover {
+            border-top-color: var(--accent-teal);
+        }
+
+        .data-card .metric {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 30px;
+            color: var(--accent-blue);
+            font-weight: 700;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .data-card .label {
+            font-size: 11px;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.5;
+        }
+
+        /* ====== GARGALO ITEMS ====== */
+        .gargalo-item {
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+            border-left: 3px solid var(--accent-blue);
+            padding: 20px 24px;
+            margin-bottom: 16px;
+            border-radius: 0 4px 4px 0;
+            transition: border-left-color 0.3s;
+        }
+
+        .gargalo-item:hover {
+            border-left-color: var(--accent-teal);
+        }
+
+        .gargalo-item .gargalo-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-white);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .gargalo-item .gargalo-dor {
+            font-size: 13px;
+            color: #718096;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .gargalo-item .gargalo-impacto {
+            font-size: 13px;
+            color: #718096;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+        }
+
+        /* ====== HIGHLIGHT BOX ====== */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(74, 158, 255, 0.06) 0%, rgba(0, 200, 200, 0.04) 100%);
+            border: 1px solid var(--border-accent);
+            padding: 22px 24px;
+            margin: 28px 0;
+            border-radius: 4px;
+        }
+
+        .highlight-box strong {
+            color: var(--accent-blue);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .highlight-box p {
+            margin-top: 10px;
+            margin-bottom: 0;
+        }
+
+        /* ====== ACTION PLAN ====== */
+        .action-plan {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 0;
+            margin-bottom: 16px;
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: border-color 0.3s;
+        }
+
+        .action-plan:hover {
+            border-color: var(--border-accent);
+        }
+
+        .action-plan .step {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            color: var(--accent-blue);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-right: 1px solid var(--border-color);
+            background: rgba(74, 158, 255, 0.04);
+        }
+
+        .action-plan .details {
+            padding: 18px 22px;
+        }
+
+        .action-plan .details strong {
+            display: block;
+            color: var(--text-white);
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .action-plan .details p-text {
+            display: block;
+            font-size: 14px;
+            color: #8a9bbf;
+            line-height: 1.7;
+        }
+
+        .action-plan .details span {
+            display: inline-block;
+            font-size: 11px;
+            color: var(--accent-teal);
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid rgba(0, 200, 200, 0.3);
+            padding: 2px 10px;
+            border-radius: 20px;
+        }
+
+        /* ====== PRICE BOX ====== */
+        .price-box {
+            text-align: center;
+            padding: 36px;
+            background: linear-gradient(135deg, #0c1525 0%, #0e1a2c 100%);
+            border: 1px solid var(--accent-blue);
+            margin: 32px 0;
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .price-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-teal), var(--accent-blue));
+        }
+
+        .price-box .total {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            color: var(--accent-blue);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .price-box .sub {
+            font-size: 13px;
+            color: var(--text-gray);
+            margin-bottom: 16px;
+        }
+
+        .price-box .payment {
+            font-size: 12px;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 16px;
+            margin-top: 8px;
+        }
+
+        /* ====== ENTREGAVEIS ====== */
+        .entregavel-list {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 0;
+        }
+
+        .entregavel-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+        }
+
+        .entregavel-list li:last-child {
+            border-bottom: none;
+        }
+
+        .entregavel-list .bullet {
+            display: inline-block;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: rgba(74, 158, 255, 0.1);
+            border: 1px solid var(--accent-blue);
+            flex-shrink: 0;
+            text-align: center;
+            line-height: 22px;
+            font-size: 10px;
+            color: var(--accent-blue);
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .entregavel-list strong {
+            color: var(--text-white);
+        }
+
+        /* ====== INFO BOX ====== */
+        .info-box {
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+            padding: 20px 24px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .info-box p {
+            margin-bottom: 4px;
+        }
+
+        /* ====== FOOTER ====== */
+        .footer {
+            margin-top: 48px;
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 11px;
+            letter-spacing: 1px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+            width: 100%;
+            max-width: 1020px;
+        }
+
+        .developer-credit {
+            font-size: 10px;
+            opacity: 0.4;
+            font-style: italic;
+            text-align: center;
+            margin-top: 10px;
+            color: #666;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ====== TAG BADGE ====== */
+        .badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 6px;
+        }
+
+        .badge-blue {
+            color: var(--accent-blue);
+            background: rgba(74, 158, 255, 0.1);
+            border: 1px solid rgba(74, 158, 255, 0.3);
+        }
+
+        .badge-teal {
+            color: var(--accent-teal);
+            background: rgba(0, 200, 200, 0.08);
+            border: 1px solid rgba(0, 200, 200, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="logo-eyemark">
+            <svg class="eye-svg" viewBox="0 0 100 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 30 C20 5, 80 5, 95 30 C80 55, 20 55, 5 30Z" stroke="#4a9eff" stroke-width="2" fill="none"/>
+                <circle cx="50" cy="30" r="14" stroke="#4a9eff" stroke-width="2" fill="rgba(74,158,255,0.08)"/>
+                <circle cx="50" cy="30" r="7" fill="#4a9eff" opacity="0.7"/>
+                <circle cx="54" cy="26" r="2.5" fill="white" opacity="0.8"/>
+            </svg>
+        </div>
+        <div class="logo-text">Proposta de Consultoria</div>
+        <div class="logo-title">Instituto <span>Panamericano</span> da Visão</div>
+        <div class="header-divider"></div>
+    </div>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab(event, 'diagnostico')">Diagnóstico Executivo (Reunião)</button>
+            <button class="tab-btn" onclick="openTab(event, 'proposta')">Proposta M.A.P.C.A.</button>
+        </div>
+
+        <!-- TAB 1: DIAGNÓSTICO -->
+        <div id="diagnostico" class="tab-content active">
+            <h1>Relatório de Diagnóstico: Gargalos Operacionais e Oportunidades de Receita</h1>
+
+            <p>Com base na imersão estratégica conduzida junto a uma das sócias do Instituto Panamericano da Visão, realizamos uma análise estruturada sob a ótica de Business Intelligence. O objetivo é evidenciar os gargalos sistêmicos de atendimento, mapear o impacto financeiro invisível e construir um business case robusto para a adoção de soluções integradas — não fragmentadas — capazes de gerar receita real para a instituição.</p>
+
+            <div class="data-card-container">
+                <div class="data-card">
+                    <span class="metric">3+</span>
+                    <span class="label">Gerações de médicos compartilhando os mesmos consultórios</span>
+                </div>
+                <div class="data-card">
+                    <span class="metric">Invisível</span>
+                    <span class="label">Taxa de abandono no WhatsApp e no tronco central</span>
+                </div>
+                <div class="data-card">
+                    <span class="metric">Dezenas</span>
+                    <span class="label">Pacientes sem revisão há 2 a 3 anos (relatado pela Dra. Tainá)</span>
+                </div>
+            </div>
+
+            <h2>Cenário Atual — Diagnóstico AS-IS</h2>
+
+            <h3>1. Fragmentação do Modelo de Atendimento</h3>
+            <div class="gargalo-item">
+                <div class="gargalo-title">Gargalo Crítico: Autonomia Descentralizada por Médico</div>
+                <div class="gargalo-dor">A Dor:</div>
+                <p>Cada médico opera com regras de agenda absolutamente particulares — períodos distintos, durações de consulta variadas, dias de trabalho exclusivos, preferências individuais e secretárias particulares com canais paralelos de WhatsApp. Consultórios são compartilhados por até três gerações de profissionais, tornando qualquer padronização de atendimento um desafio de governança.</p>
+                <div class="gargalo-impacto">Impacto no Negócio:</div>
+                <p>A ausência de um repositório centralizado de regras de atendimento inviabiliza a escalabilidade. O tronco central de atendimento telefônico — que deveria ser o hub unificador — falha cronicamente. Os próprios sócios e diretores relatam não conseguir ser atendidos ao ligar. O resultado é uma estrutura paralela informal e artesanal que não escala.</p>
+            </div>
+
+            <h3>2. Colapso do Canal Central de Atendimento</h3>
+            <div class="gargalo-item">
+                <div class="gargalo-title">Gargalo Crítico: Tronco Central que Não Funciona</div>
+                <div class="gargalo-dor">A Dor:</div>
+                <p>O call center/tronco central é o ponto de falha mais visível da operação. WhatsApps não respondidos, ligações abandonadas e pacientes recorrentes que precisam contactar diretamente o WhatsApp pessoal do médico para conseguir um agendamento. Secretárias particulares acumulam funções impossíveis: pinham colírio, recebem ligações, fazem despachos para planos de saúde e ainda tentam responder o WhatsApp.</p>
+                <div class="gargalo-impacto">Impacto no Negócio:</div>
+                <p>Pacientes que já são clientes — o ativo mais valioso da clínica — estão migrando silenciosamente para concorrentes que oferecem relacionamento ativo. Sem métricas de SLA (tempo médio de resposta, taxa de abandono), a hemorragia de pacientes é invisível ao gestor.</p>
+            </div>
+
+            <h3>3. Ausência de Indicadores e Visibilidade de KPIs</h3>
+            <div class="gargalo-item">
+                <div class="gargalo-title">Gargalo Crítico: Gestão às Cegas</div>
+                <div class="gargalo-dor">A Dor:</div>
+                <p>Não há indicadores operacionais que permitam priorizar pacientes, mensurar a capacidade de atendimento versus demanda real, ou identificar onde estão os gargalos críticos no fluxo. A instituição não sabe quantos pacientes perdeu, quantos não foram atendidos e quantas consultas poderiam ter sido agendadas.</p>
+                <div class="gargalo-impacto">Impacto no Negócio:</div>
+                <p>Decisões são tomadas por percepção, não por dados. Isso impede a priorização correta de recursos humanos e tecnológicos, desperdiçando investimentos em pontos errados da operação.</p>
+            </div>
+
+            <h3>4. Receita Represada: O Paciente Esquecido (Recall Inexistente)</h3>
+            <div class="gargalo-item">
+                <div class="gargalo-title">Gargalo Crítico: Ausência de Régua de Relacionamento Ativo</div>
+                <div class="gargalo-dor">A Dor:</div>
+                <p>A Dra. Tainá relatou ter <em>dezenas</em> de pacientes que passam dois ou três anos sem trocar os óculos — o prazo de revisão já expirado. A consulta de retorno é obrigatória pelo manual clínico, mas ninguém liga para lembrar o paciente. Quando ele retorna espontaneamente, já com sintomas (dor de cabeça, dificuldade de visão), descobre que está há anos sem a revisão. O que poderia ter sido 3 consultas tornou-se zero.</p>
+                <div class="gargalo-impacto">Impacto no Negócio:</div>
+                <p>Cada paciente "esquecido" representa receita direta perdida: consulta de revisão, nova prescrição e venda de óculos. Multiplicado pelas dezenas (possivelmente centenas) de pacientes sem recall, isso representa uma lacuna de faturamento significativa que pode ser capturada imediatamente com um processo de relacionamento ativo.</p>
+            </div>
+
+            <h2>Análise Estratégica — O Risco das Soluções Fragmentadas</h2>
+            <div class="highlight-box">
+                <strong>Conclusão Estratégica</strong>
+                <p>Implantar ferramentas de automação (bots de WhatsApp, CRM isolado, IA de agendamento) no ambiente atual — sem primeiro mapear e padronizar os fluxos — resultará no <strong>efeito multiplicador de falhas</strong>. Sem regras de negócio documentadas para cada médico, sem um repositório central de agendas e sem KPIs, qualquer solução tecnológica replicará e escalará os problemas existentes em vez de resolvê-los. O investimento será percebido como desperdício e cortado pela diretoria.</p>
+            </div>
+
+            <h2>A Oportunidade Real: Relacionamento Ativo como Alavanca de Receita</h2>
+            <p>A visão estratégica compartilhada na reunião é precisa: o Instituto não pode ser apenas uma <em>estrutura de atendimento passivo</em>. As ferramentas existem para transformar a clínica em um braço ativo de relacionamento com o paciente — lembretes de revisão anual, follow-up pós-consulta, verificação do uso de óculos novos, pesquisas de satisfação, parabéns de aniversário, reengajamento de pacientes inativos. Tudo isso integrado, não fragmentado. Esse é o caminho para gerar receita recorrente e fidelização em um mercado onde o paciente migra para quem tem relacionamento.
+            </p>
+        </div>
+
+        <!-- TAB 2: PROPOSTA M.A.P.C.A -->
+        <div id="proposta" class="tab-content">
+            <h1>Diagnóstico Organizacional M.A.P.C.A.</h1>
+
+            <div class="info-box">
+                <p><strong style="color: var(--text-white);">Para:</strong> <span style="color: var(--text-gray);">Instituto Panamericano da Visão — Diretoria e Sócias</span></p>
+                <p><strong style="color: var(--text-white);">Consultor Responsável:</strong> <span style="color: var(--text-gray);">Cléber Donato</span></p>
+                <p><strong style="color: var(--text-white);">Data:</strong> <span style="color: var(--text-gray);">Julho de 2026</span></p>
+            </div>
+
+            <h2>M — Mapeamento e Análise</h2>
+            <p>Identificamos dois eixos de atuação imediata para o Instituto Panamericano da Visão:</p>
+            <ul>
+                <li><strong style="color:var(--text-white)">Quick Wins:</strong> Padronização imediata das regras de atendimento por médico, criação de protocolos de resposta de WhatsApp e ativação do pipeline de recall de pacientes inativos, gerando receita em curto prazo.</li>
+                <li><strong style="color:var(--text-white)">Projetos Estruturais:</strong> Mapeamento completo do tronco central de atendimento, diagnóstico da infraestrutura tecnológica existente (sistemas de gestão de clínica, telefonia, agendas eletrônicas) e arquitetura de um ecossistema integrado de relacionamento com o paciente.</li>
+            </ul>
+            <p>O foco desta proposta é o <strong style="color:var(--accent-blue)">diagnóstico profundo e a documentação dos fluxos</strong> antes de qualquer implantação tecnológica, eliminando os atritos invisíveis que drenam receita e comprometem a experiência do paciente.</p>
+
+            <h2>A — Arquitetura do Plano de Ação</h2>
+
+            <div class="action-plan">
+                <div class="step">01</div>
+                <div class="details">
+                    <strong>Imersão e Entrevistas Departamentais (Videochamada + Visita In Loco)</strong>
+                    <p-text>Reuniões estruturadas com a diretoria, sócias médicas e líderes das equipes de atendimento e recepção. Mapeamento individual das regras de agenda, particularidades de cada médico, canais de atendimento em uso e ferramentas tecnológicas disponíveis. Levantamento do tronco central de telefonia e canais paralelos de WhatsApp.</p-text>
+                    <span>Duração estimada: 1 Semana</span>
+                </div>
+            </div>
+
+            <div class="action-plan">
+                <div class="step">02</div>
+                <div class="details">
+                    <strong>Desenho de Fluxos e Identificação de Gargalos (AS-IS)</strong>
+                    <p-text>Estruturação visual (fluxogramas) do estado atual da operação completa: do primeiro contato do paciente (WhatsApp, telefone, presencial) até a efetivação da consulta em consultório. Mapeamento do fluxo de pós-atendimento e identificação dos gaps críticos no processo de recall e relacionamento pós-consulta.</p-text>
+                    <span>Duração estimada: 2 Semanas</span>
+                </div>
+            </div>
+
+            <div class="action-plan">
+                <div class="step">03</div>
+                <div class="details">
+                    <strong>Diagnóstico da Infraestrutura Tecnológica</strong>
+                    <p-text>Auditoria dos sistemas de gestão de clínica (prontuário, agendamento), plataformas de comunicação, integração (ou falta de) entre canais. Identificação das soluções existentes que podem ser aproveitadas e das que precisam ser substituídas ou integradas para suportar o ecossistema de atendimento ativo.</p-text>
+                    <span>Duração estimada: 1 Semana (paralela à etapa 02)</span>
+                </div>
+            </div>
+
+            <div class="action-plan">
+                <div class="step">04</div>
+                <div class="details">
+                    <strong>Modelagem e Roadmap Estratégico (TO-BE)</strong>
+                    <p-text>Entrega dos Procedimentos Operacionais Padrão (POPs) documentados, Árvorede Decisão oficial de atendimento, Manual de Regras de Negócio e o Roadmap de Implementação Tecnológica integrada — incluindo estratégia de recall de pacientes, automação de relacionamento ativo e indicadores de performance (KPIs) para gestão do atendimento.</p-text>
+                    <span>Duração estimada: 1 Semana</span>
+                </div>
+            </div>
+
+            <h2>P — Precificação e Escopo Detalhado</h2>
+            <p>O investimento abaixo garante a fundação necessária para que o Instituto Panamericano da Visão escale seu atendimento sem solavancos operacionais, mitigando o risco de implantações tecnológicas frustrantes e iniciando imediatamente a captura da receita represada nos pacientes esquecidos.</p>
+
+            <div class="price-box">
+                <div class="total">R$ 16.000,00</div>
+                <div class="sub">(Dezesseis mil reais)</div>
+                <div class="payment">50% na assinatura do contrato &nbsp;|&nbsp; 50% na entrega final do diagnóstico</div>
+            </div>
+
+            <h2>C — Construção: Escopo Exato das Entregas (Artefatos)</h2>
+            <ul class="entregavel-list">
+                <li>
+                    <span class="bullet">01</span>
+                    <div><strong>Relatório Executivo de Diagnóstico (Business Intelligence):</strong> Avaliação crítica da operação com análise de impacto financeiro, quantificação da receita represada e priorização dos pontos de intervenção.</div>
+                </li>
+                <li>
+                    <span class="bullet">02</span>
+                    <div><strong>Fluxogramas Visuais (AS-IS e TO-BE):</strong> Mapas do fluxo atual de atendimento versus o cenário otimizado, cobrindo todos os canais (telefone, WhatsApp, presencial) e o ciclo completo do paciente — do primeiro contato ao recall.</div>
+                </li>
+                <li>
+                    <span class="bullet">03</span>
+                    <div><strong>Manual de Regras de Negócio de Atendimento:</strong> Documento centralizando e homologando as particularidades de agenda de cada médico, cotas de convênios, protocolos de priorização e scripts de atendimento padronizados.</div>
+                </li>
+                <li>
+                    <span class="bullet">04</span>
+                    <div><strong>Relatório de Auditoria Tecnológica:</strong> Diagnóstico das ferramentas e sistemas existentes, gaps de integração e recomendações técnicas para a evolução da infraestrutura de atendimento.</div>
+                </li>
+                <li>
+                    <span class="bullet">05</span>
+                    <div><strong>Roadmap de Implementação Integrada:</strong> Planejamento estratégico e priorizado das soluções a implantar — automação de recall, gestão de relacionamento ativo com o paciente, indicadores de atendimento e arquitetura de IA para escalabilidade — com cronograma e estimativa de ROI.</div>
+                </li>
+            </ul>
+
+            <h2>A — Próximos Passos</h2>
+            <div class="highlight-box">
+                <strong>Ação Imediata Recomendada</strong>
+                <p>Agendamento de videochamada com a diretoria e sócias do Instituto Panamericano da Visão para apresentação desta proposta, alinhamento de expectativas e início do processo de imersão. O primeiro passo é transformar o diagnóstico informal desta reunião em um processo estruturado — e cada semana de atraso representa mais pacientes esquecidos e mais receita não capturada.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2026 Live Consultoria — Todos os direitos reservados.
+        <div class="developer-credit">Desenvolvido por Cléber Donato via Age Quod Agis</div>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            var tabcontent = document.getElementsByClassName("tab-content");
+            for (var i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            var tablinks = document.getElementsByClassName("tab-btn");
+            for (var i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>
